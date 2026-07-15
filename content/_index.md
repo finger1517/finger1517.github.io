@@ -2,14 +2,13 @@
 title: "Home"
 ---
 
-Welcome to my personal homepage! 👋
+欢迎来到我的个人主页！👋
 
-This is a simple homepage built with Hugo and the PaperMod theme, keeping the clean and minimal style similar to Lil'Log.
+这里记录关于 AI、Agent、环境型评测与工程系统的技术研究笔记。站点由 Hugo 与 PaperMod 构建。
 
-## What you'll find here
+## 你会在这里看到
 
-- **Blog Posts**: My thoughts, tutorials, and experiences
-- **Projects**: Code and creative work I'm working on
-- **About**: More information about me
+- **Posts**: 技术文章、教程和 AI 探索
+- **About**: 关于我和这个站点
 
-Feel free to explore and get in touch!
+欢迎阅读与交流！

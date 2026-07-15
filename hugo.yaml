@@ -44,6 +44,10 @@ menu:
       name: Posts
       url: /posts/
       weight: 30
+    - identifier: diagrams
+      name: Diagrams
+      url: /diagrams/
+      weight: 40
 
 # 其他设置
 enableRobotsTXT: true
