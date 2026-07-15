@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FINGER / Agent Evaluation Notes</title><meta name="description" content="关于 Agent、环境型评测与可验证强化学习的技术研究笔记。"><link rel="stylesheet" href="assets/site.css"></head>
+<body><header class="hero"><div class="wrap"><p class="eyebrow">FINGER / RESEARCH NOTES</p><h1>Agent 评测，不能只看一道题。</h1><p class="intro">这里记录我对环境型评测、可验证任务集、Agent rollout 与 benchmark 编排系统的拆解。每篇文章都附带一张可交互架构图。</p></div></header>
+<main class="wrap content"><section class="grid">
+<a class="card" href="articles/environment-evals-overview.html"><span class="kind">01 / SYSTEM MAP</span><h2>环境型评测：真正被测的系统</h2><p>模型、agent scaffold、世界状态、判分器与实验协议如何共同决定分数。</p></a>
+<a class="card" href="articles/taskset-environment-factory.html"><span class="kind">02 / TASK FACTORY</span><h2>任务集与环境工厂</h2><p>怎样从真实工作流构建可复位、可验证、可冻结的 benchmark task。</p></a>
+<a class="card" href="articles/evaluation-run-protocol.html"><span class="kind">03 / RUN PROTOCOL</span><h2>一次环境评测如何运行</h2><p>环境故障、agent 失败、重试与结果聚合为什么必须分开记录。</p></a>
+<a class="card" href="articles/verifiers-v1.html"><span class="kind">04 / AGENTIC RL</span><h2>verifiers v1：为 Agent rollout 重建运行时</h2><p>Taskset × Harness × Runtime 与可训练 Message DAG 的意义。</p></a>
+<a class="card" href="articles/benchrouter.html"><span class="kind">05 / EVAL ORCHESTRATION</span><h2>BenchRouter：benchmark 的 Docker 路由层</h2><p>用 manifest、bridge 与容器编排统一运行异构 benchmark。</p></a>
+</section></main><footer class="footer"><div class="wrap">© 2026 FINGER · Technical research notes</div></footer></body></html>
