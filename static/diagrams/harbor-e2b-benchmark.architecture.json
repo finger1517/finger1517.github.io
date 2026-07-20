@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Harbor benchmark on E2B",
+    "subtitle": "One remote sandbox per trial; Harbor schedules and collects from the control plane",
+    "output": "harbor-e2b-benchmark.html",
+    "viewBox": [1180, 650]
+  },
+  "components": [
+    { "id": "user", "type": "external", "label": "Developer / CI", "sublabel": "harbor run", "pos": [40, 280] },
+    { "id": "harbor", "type": "backend", "label": "Harbor control plane", "sublabel": "scheduler + provider adapter", "pos": [235, 280], "size": [150, 60], "tag": "local / CI host" },
+    { "id": "dataset", "type": "cloud", "label": "Dataset & task images", "sublabel": "task.toml + environment", "pos": [235, 120], "size": [150, 60] },
+    { "id": "e2b", "type": "cloud", "label": "E2B API", "sublabel": "creates isolated sandbox", "pos": [465, 280], "size": [140, 60] },
+    { "id": "agent", "type": "backend", "label": "Agent harness", "sublabel": "Codex / CLI process", "pos": [690, 215], "size": [150, 60], "tag": "inside task container" },
+    { "id": "task", "type": "cloud", "label": "Task environment", "sublabel": "workspace + tools + instruction", "pos": [690, 355], "size": [150, 60] },
+    { "id": "model", "type": "external", "label": "Model API", "sublabel": "LLM inference", "pos": [945, 215], "size": [130, 60] },
+    { "id": "verifier", "type": "security", "label": "Verifier", "sublabel": "tests → reward.json", "pos": [945, 355], "size": [130, 60], "tag": "shared or separate" },
+    { "id": "artifacts", "type": "database", "label": "Run artifacts", "sublabel": "logs, trajectory, reward", "pos": [465, 495], "size": [140, 60] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "E2B cloud · one sandbox per trial", "wraps": ["agent", "task"], "pad": 35 },
+    { "kind": "security-group", "label": "Evaluation boundary", "wraps": ["verifier"], "pad": 28 }
+  ],
+  "connections": [
+    { "from": "user", "to": "harbor", "label": "start job", "variant": "emphasis" },
+    { "from": "dataset", "to": "harbor", "label": "resolve task", "variant": "dashed", "fromSide": "bottom", "toSide": "top", "labelDy": 24 },
+    { "from": "harbor", "to": "e2b", "label": "create / execute", "variant": "emphasis", "labelDy": -24 },
+    { "from": "e2b", "to": "agent", "label": "remote exec", "variant": "emphasis" },
+    { "from": "agent", "to": "task", "label": "shell / tools", "fromSide": "bottom", "toSide": "top", "labelDy": 24 },
+    { "from": "agent", "to": "model", "label": "prompt ↔ completion", "variant": "security" },
+    { "from": "task", "to": "verifier", "label": "outputs", "fromSide": "right", "toSide": "left" },
+    { "from": "verifier", "to": "artifacts", "label": "reward + logs", "variant": "emphasis", "fromSide": "bottom", "toSide": "top" },
+    { "from": "artifacts", "to": "harbor", "label": "download results", "variant": "dashed", "fromSide": "left", "toSide": "bottom" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Where code runs", "items": ["The Harbor scheduler normally stays on your laptop or CI runner.", "The harness is normally an installed process inside the remote task sandbox."] },
+    { "dot": "amber", "title": "E2B constraint", "items": ["E2B currently supports single-container tasks in Harbor.", "Use one container, or choose a multi-container provider for sidecars / Compose."] },
+    { "dot": "rose", "title": "Grading", "items": ["Shared verifier runs after the agent in its environment.", "A separate verifier uses a fresh environment and declared artifacts."] }
+  ]
+}
